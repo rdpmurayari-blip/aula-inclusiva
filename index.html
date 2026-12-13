@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula Inclusiva | Actividades para Primaria</title>
+<style>
+:root{--green:#236b4a;--green2:#dff1e7;--cream:#fbf8ef;--ink:#20342b;--muted:#65766d;--orange:#e8a64c;--line:#d9e5dc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#f7fbf6,#f8f2e7);color:var(--ink)}
+header{background:var(--green);color:#fff;padding:28px 18px}
+.wrap{max-width:980px;margin:auto}
+.brand{display:flex;align-items:center;gap:15px}
+.logo{width:54px;height:54px;border-radius:16px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:28px;font-weight:bold}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}
+header p{margin:0;color:#e8f3eb}
+main{max-width:980px;margin:24px auto;padding:0 16px 40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(30,70,48,.06)}
+h2{font-size:19px;margin:0 0 16px;color:var(--green)}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
+select,input{width:100%;padding:12px;border:1px solid #cbd9cf;border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+button{border:0;border-radius:11px;padding:13px 17px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--green);color:#fff;width:100%;margin-top:18px}
+.secondary{background:var(--green2);color:var(--green)}
+.output{min-height:320px;background:var(--cream)}
+.output h3{margin:16px 0 5px;color:var(--green);font-size:15px}
+.output p{margin:0;line-height:1.5}
+.placeholder{color:var(--muted);line-height:1.6}
+.badge{display:inline-block;background:#fff1d9;color:#87571d;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 25px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap brand">
+  <div class="logo">AI</div>
+  <div>
+   <h1>Aula Inclusiva</h1>
+   <p>Ideas de actividades y apoyos para Educación Primaria</p>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="grid">
+  <section class="card">
+   <h2>Prepara una actividad</h2>
+   <label for="grade">Grado</label>
+   <select id="grade">
+    <option value="1.º">1.º de primaria</option><option value="2.º">2.º de primaria</option>
+    <option value="3.º">3.º de primaria</option><option value="4.º" selected>4.º de primaria</option>
+    <option value="5.º">5.º de primaria</option><option value="6.º">6.º de primaria</option>
+   </select>
+   <label for="area">Área curricular</label>
+   <select id="area">
+    <option>Comunicación</option><option>Matemática</option>
+    <option>Ciencia y Tecnología</option><option>Personal Social</option>
+   </select>
+   <label for="topic">Tema o contenido</label>
+   <input id="topic" type="text" placeholder="Ej.: comprensión de un cuento">
+   <label for="support">Apoyo que necesita el estudiante</label>
+   <select id="support">
+    <option value="visual">Apoyo visual y material concreto</option>
+    <option value="lectura">Acompañamiento en lectura</option>
+    <option value="atencion">Apoyo para mantener la atención</option>
+    <option value="ampliacion">Mayor reto o ampliación</option>
+   </select>
+   <button class="primary" onclick="generate()">Generar propuesta</button>
+  </section>
+  <section class="card output" id="output">
+   <span class="badge">Propuesta de apoyo docente</span>
+   <h2>Tu actividad aparecerá aquí</h2>
+   <p class="placeholder">Selecciona el grado, el área y el tipo de apoyo. Luego pulsa "Generar propuesta". La herramienta ofrece ideas iniciales que la docente puede adaptar a su grupo.</p>
+  </section>
+ </div>
+ <div class="actions">
+  <button class="secondary" onclick="window.print()">Imprimir propuesta</button>
+  <button class="secondary" onclick="resetForm()">Limpiar</button>
+ </div>
+</main>
+<footer>Prototipo educativo de uso local. No recopila nombres ni datos personales. Las propuestas se generan con plantillas incorporadas y requieren revisión docente; no utiliza una IA conectada.</footer>
+<script>
+function generate(){
+ const grade=document.getElementById('grade').value;
+ const area=document.getElementById('area').value;
+ const topic=document.getElementById('topic').value.trim() || 'el tema seleccionado';
+ const support=document.getElementById('support').value;
+ let base={
+  'Comunicación':['Leer, escuchar o explorar un texto breve relacionado con '+topic+'. Identificar información importante y expresar una idea propia.','El estudiante comparte oralmente o por escrito lo que comprendió.'],
+  'Matemática':['Presentar una situación cotidiana sobre '+topic+' y resolverla usando dibujos, objetos o representaciones numéricas.','El estudiante explica cómo resolvió el problema y representa su procedimiento.'],
+  'Ciencia y Tecnología':['Observar una situación vinculada con '+topic+, 'El estudiante formula una pregunta, registra lo observado y comunica una conclusión sencilla.'],
+  'Personal Social':['Analizar una situación de convivencia o del entorno relacionada con '+topic+' y proponer acuerdos o soluciones.','El estudiante explica una propuesta y reconoce cómo beneficia al grupo.']
+ }[area];
+ let adaptation={
+  visual:'Presentar imágenes, tarjetas, pictogramas u objetos concretos; dar una instrucción por vez y permitir que el estudiante señale, ordene o manipule materiales antes de responder.',
+  lectura:'Leer las consignas en voz alta, dividir el texto en fragmentos breves, anticipar vocabulario con imágenes y permitir una respuesta oral antes de escribir.',
+  atencion:'Organizar la actividad en pasos cortos, usar una secuencia visual, alternar momentos de acción y pausa, y comprobar la comprensión antes de continuar.',
+  ampliacion:'Proponer una pregunta abierta adicional, pedir que compare dos soluciones o que cree un ejemplo propio y justifique su respuesta.'
+ }[support];
+ const html=`<span class="badge">Propuesta para ${grade} · ${area}</span>
+ <h2>${topic}</h2>
+ <h3>Propósito</h3><p>${base[0]}</p>
+ <h3>Secuencia sugerida</h3><p>1. Presentar el reto y recuperar saberes previos. 2. Desarrollar la actividad con acompañamiento. 3. Compartir estrategias y cerrar con una reflexión sobre lo aprendido.</p>
+ <h3>Apoyo inclusivo</h3><p>${adaptation}</p>
+ <h3>Evidencia de aprendizaje</h3><p>${base[1]}</p>
+ <h3>Evaluación formativa</h3><p>Observar la participación, formular preguntas y registrar qué logró hacer el estudiante y qué apoyo necesita para avanzar.</p>
+ <p style="margin-top:14px;color:#65766d;font-size:12px">Revisar y adaptar esta propuesta al propósito curricular, las características del grupo y las orientaciones de la institución educativa.</p>`;
+ document.getElementById('output').innerHTML=html;
+}
+function resetForm(){
+ document.getElementById('grade').value='4.º';
+ document.getElementById('area').value='Comunicación';
+ document.getElementById('topic').value='';
+ document.getElementById('support').value='visual';
+ document.getElementById('output').innerHTML='<span class="badge">Propuesta de apoyo docente</span><h2>Tu actividad aparecerá aquí</h2><p class="placeholder">Selecciona el grado, el área y el tipo de apoyo. Luego pulsa "Generar propuesta".</p>';
+}
+</script>
+</body>
+</html>
